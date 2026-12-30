@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Robot thông minh hỗ trợ quản lý phòng học • Dự án KHKT 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <script src="tailwind-3.4.17.js"></script>
+  <script src="tailwind-config.js"></script>
+  
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 antialiased">
+
+  <!-- TOP NAVIGATION BAR (SINGLE ROW, CLEAN, NO WRAP) -->
+  <header class="sticky top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Brand -->
+      <a href="#top" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-700 text-white flex items-center justify-center font-extrabold text-sm shadow-sm">
+          AI
+        </div>
+        <div class="leading-tight whitespace-nowrap">
+          <div class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">Robot Thông Minh</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Dự án KHKT 2026</div>
+        </div>
+      </a>
+
+      <!-- Single-row Menu -->
+      <nav class="hidden lg:flex items-center gap-1 text-[13px] font-medium text-slate-600 dark:text-slate-300">
+        <a href="#tong-quan" class="whitespace-nowrap px-3 py-1.5 rounded-lg hover:bg-brand-50 hover:text-brand-700 dark:hover:bg-slate-800 dark:hover:text-brand-200 transition">Tổng quan</a>
+        <a href="#so-do" class="whitespace-nowrap px-3 py-1.5 rounded-lg hover:bg-brand-50 hover:text-brand-700 dark:hover:bg-slate-800 dark:hover:text-brand-200 transition">Sơ đồ</a>
+        <a href="#mo-phong" class="whitespace-nowrap px-3 py-1.5 rounded-lg hover:bg-brand-50 hover:text-brand-700 dark:hover:bg-slate-800 dark:hover:text-brand-200 transition">Mô phỏng</a>
+        <a href="#linh-kien" class="whitespace-nowrap px-3 py-1.5 rounded-lg hover:bg-brand-50 hover:text-brand-700 dark:hover:bg-slate-800 dark:hover:text-brand-200 transition">Linh kiện</a>
+        <a href="#huong-dan" class="whitespace-nowrap px-3 py-1.5 rounded-lg hover:bg-brand-50 hover:text-brand-700 dark:hover:bg-slate-800 dark:hover:text-brand-200 transition">Hướng dẫn</a>
+        <a href="#lap-dat" class="whitespace-nowrap px-3 py-1.5 rounded-lg hover:bg-brand-50 hover:text-brand-700 dark:hover:bg-slate-800 dark:hover:text-brand-200 transition">Lắp đặt</a>
+        <a href="#loi" class="whitespace-nowrap px-3 py-1.5 rounded-lg hover:bg-brand-50 hover:text-brand-700 dark:hover:bg-slate-800 dark:hover:text-brand-200 transition">Lỗi &amp; Sửa</a>
+      </nav>
+
+      <!-- Right: Author Pill + Theme Toggle -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="hidden xl:block whitespace-nowrap px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[10.5px] text-slate-600 dark:text-slate-300">
+          Thực hiện bởi <span class="font-semibold text-brand-700 dark:text-brand-300">Lê Ngọc Phúc &amp; Trần Nguyễn Minh Anh</span> • 10A3
+        </div>
+        <button id="theme-toggle" title="Đổi chế độ Sáng / Tối" class="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center transition">
+          <svg id="icon-sun" class="w-4 h-4 text-amber-500 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+          </svg>
+          <svg id="icon-moon" class="w-4 h-4 text-slate-700 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <!-- Subtle Author Bar for smaller screens -->
+    <div class="xl:hidden border-t border-slate-100 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/80 px-4 py-1 text-center text-[11px] text-slate-500 dark:text-slate-400">
+      Sản phẩm được thực hiện bởi <span class="font-semibold text-brand-700 dark:text-brand-300">Lê Ngọc Phúc &amp; Trần Nguyễn Minh Anh</span> • Lớp 10A3 • TH - THCS - THPT Văn Lang
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="top" class="relative overflow-hidden bg-gradient-to-b from-brand-50/80 via-white to-slate-50 dark:from-slate-900 dark:via-slate-950 dark:to-slate-950 bg-grid border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-16 grid lg:grid-cols-12 gap-10 items-center">
+      <!-- Left Copy -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-slate-800 border border-brand-200 dark:border-brand-800 text-brand-700 dark:text-brand-300 text-xs font-semibold shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+          Báo cáo Khoa học Kỹ thuật • Lĩnh vực Điện – Điện tử &amp; AI
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+          Robot thông minh hỗ trợ <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-fuchsia-600 dark:from-indigo-300 dark:to-fuchsia-400">quản lý phòng học</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+          Giới thiệu <strong>Robot thông minh hỗ trợ quản lý phòng học</strong> — hệ thống kết hợp vi điều khiển trung tâm <strong>ESP32-S3-DevKitC N16R8</strong> (nền tảng giao tiếp giọng nói <strong>Xiaozhi AI</strong>) với mạch thu lệnh không dây <strong>ESP32-C3 Super Mini</strong> và <strong>4 module Relay</strong> qua Wi-Fi. Robot vừa đồng hành giải đáp kiến thức cho học sinh, vừa giúp giáo viên bật/tắt <em>Đèn, Quạt, Máy chiếu, Ti vi</em> hoàn toàn bằng giọng nói.
+        </p>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+          <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="text-lg font-extrabold text-brand-700 dark:text-brand-300 font-mono">ESP32-S3</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Xử lý trung tâm</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="text-lg font-extrabold text-sky-700 dark:text-sky-400 font-mono">ESP32-C3</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Thu lệnh Wi-Fi</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="text-lg font-extrabold text-indigo-700 dark:text-indigo-400 font-mono">4 Relay</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Đèn, Quạt, Chiếu, TV</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="text-lg font-extrabold text-emerald-700 dark:text-emerald-400 font-mono">806.000đ</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Tổng 10 linh kiện</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="#mo-phong" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm transition">
+            Thử mô phỏng tương tác
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14m-6-6l6 6-6 6"/></svg>
+          </a>
+          <a href="#linh-kien" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 font-semibold text-sm transition">
+            Xem bảng linh kiện &amp; tải ảnh
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Animated Robot AI -->
+      <div class="lg:col-span-5">
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg p-4">
+          <div class="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200 mb-3">
+            <span class="w-2 h-2 rounded-full bg-indigo-500"></span> Mô hình Robot AI mô phỏng
+          </div>
+          <div class="robot-sim-stage">
+            <div class="robot-sim-badge"><span class="dot-live"></span> Xiaozhi AI • Mô phỏng trực tuyến</div>
+<svg class="robot-svg" role="img" aria-label="Robot AI mô phỏng" viewBox="0 0 300 260" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="screenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#0f172a"/>
+                  <stop offset="100%" stop-color="#1e1b4b"/>
+                </linearGradient>
+                <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#334155"/>
+                  <stop offset="100%" stop-color="#1e293b"/>
+                </linearGradient>
+                <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="4" result="blur" />
+                  <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                </filter>
+              </defs>
+
+              <!-- Sóng Wi-Fi -->
+              <g class="wifi-waves" stroke="#818cf8" stroke-width="2.5" fill="none" stroke-linecap="round">
+                <path class="wave w1" d="M 135 38 Q 150 26 165 38" />
+                <path class="wave w2" d="M 124 28 Q 150 8 176 28" />
+              </g>
+
+              <!-- Anten & Đèn tín hiệu -->
+              <line x1="150" y1="62" x2="150" y2="46" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="150" cy="44" r="5" fill="#6366f1" filter="url(#glow)"/>
+
+              <!-- Chân đế chứa mạch ESP32-S3 -->
+              <rect x="78" y="198" width="144" height="32" rx="10" fill="url(#bodyGrad)" stroke="#475569" stroke-width="2"/>
+              <rect x="96" y="210" width="24" height="8" rx="2" fill="#0f172a"/>
+              <circle class="led-blink" cx="195" cy="214" r="4" fill="#22c55e" filter="url(#glow)"/>
+              <circle cx="180" cy="214" r="3" fill="#38bdf8"/>
+              <text x="150" y="218" fill="#94a3b8" font-size="9" font-family="monospace" text-anchor="middle">ESP32-S3</text>
+
+              <!-- Vỏ Robot & Loa -->
+              <rect x="65" y="62" width="170" height="142" rx="20" fill="url(#bodyGrad)" stroke="#475569" stroke-width="2.5"/>
+              <g fill="#0f172a" opacity="0.6">
+                <circle cx="77" cy="110" r="2.5"/><circle cx="77" cy="120" r="2.5"/><circle cx="77" cy="130" r="2.5"/><circle cx="77" cy="140" r="2.5"/>
+                <circle cx="223" cy="110" r="2.5"/><circle cx="223" cy="120" r="2.5"/><circle cx="223" cy="130" r="2.5"/><circle cx="223" cy="140" r="2.5"/>
+              </g>
+
+              <!-- Màn hình 240x240 IPS -->
+              <rect x="90" y="78" width="120" height="110" rx="12" fill="url(#screenGrad)" stroke="#6366f1" stroke-width="2"/>
+              <text x="150" y="92" fill="#64748b" font-size="7" font-family="monospace" text-anchor="middle">240×240 IPS</text>
+
+              <!-- Mắt Robot -->
+              <g class="robot-eyes" fill="#38bdf8" filter="url(#glow)">
+                <rect class="eye" x="115" y="114" width="22" height="28" rx="11"/>
+                <rect class="eye" x="163" y="114" width="22" height="28" rx="11"/>
+              </g>
+
+              <!-- Thanh sóng âm giọng nói -->
+              <g class="voice-bars" fill="#a78bfa">
+                <rect class="bar b1" x="131" y="160" width="5" height="8" rx="2.5"/>
+                <rect class="bar b2" x="140" y="156" width="5" height="16" rx="2.5"/>
+                <rect class="bar b3" x="149" y="153" width="5" height="22" rx="2.5"/>
+                <rect class="bar b4" x="158" y="157" width="5" height="14" rx="2.5"/>
+                <rect class="bar b5" x="167" y="161" width="5" height="6" rx="2.5"/>
+              </g>
+            </svg>
+            <div class="robot-sim-status"><span>Wi-Fi: Đã kết nối <strong>ESP32-C3</strong></span><span>•</span><span>4 Relay sẵn sàng</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: TỔNG QUAN & TIẾN ĐỘ -->
+  <section id="tong-quan" class="max-w-7xl mx-auto px-4 sm:px-6 py-14">
+    <div class="mb-8">
+      <div class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">01 • Tổng quan đề tài</div>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">Vấn đề thực tế &amp; Giải pháp đề xuất</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6 mb-10">
+      <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center font-extrabold mb-4">!</div>
+        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Tính cấp thiết của đề tài</h3>
+        <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed list-disc pl-5">
+          <li>Học sinh có nhiều thắc mắc trong giờ học hoặc giờ ra chơi nhưng ngại hỏi trực tiếp và bị hạn chế dùng điện thoại cá nhân tại trường.</li>
+          <li>Giáo viên phải di chuyển tới công tắc hoặc tìm remote khi cần bật/tắt đèn, quạt, máy chiếu — dễ làm gián đoạn tiết dạy.</li>
+          <li>Quên tắt thiết bị điện sau buổi học gây lãng phí điện năng và giảm tuổi thọ thiết bị.</li>
+        </ul>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 flex items-center justify-center font-extrabold mb-4">✓</div>
+        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Giải pháp của đề tài</h3>
+        <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed list-disc pl-5">
+          <li>Lắp ráp <strong>Robot AI (ESP32-S3 + Xiaozhi)</strong> giao tiếp giọng nói trực tiếp qua micro INMP441, loa MAX98357A, màn hình TFT 240×240 và Servo tạo biểu cảm.</li>
+          <li>Kết hợp <strong>ESP32-C3 Super Mini</strong> + <strong>4 module Relay</strong> qua mạng Wi-Fi để bật/tắt tải mô phỏng phòng học không cần đi dây nối trực tiếp.</li>
+          <li>Xây dựng mô hình mô phỏng phòng học an toàn, dễ thử nghiệm và tiết kiệm chi phí (<strong>806.000đ</strong>).</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Timeline -->
+    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+      <h3 class="text-base font-bold text-slate-900 dark:text-white mb-5">Tiến độ nghiên cứu &amp; thực hiện (Tháng 6 – 11/2026)</h3>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+          <div class="text-xs font-bold text-brand-600 dark:text-brand-400 font-mono">06–07/2026</div>
+          <div class="text-sm font-semibold text-slate-900 dark:text-white mt-1">Khảo sát ý tưởng</div>
+          <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Khảo sát, nghiên cứu các vấn đề thực tế của dự án.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+          <div class="text-xs font-bold text-brand-600 dark:text-brand-400 font-mono">08/2026</div>
+          <div class="text-sm font-semibold text-slate-900 dark:text-white mt-1">Mua linh kiện &amp; học code</div>
+          <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Tìm hiểu mua thiết bị và lập trình Arduino IDE.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+          <div class="text-xs font-bold text-brand-600 dark:text-brand-400 font-mono">09/2026</div>
+          <div class="text-sm font-semibold text-slate-900 dark:text-white mt-1">Lắp ráp mô hình</div>
+          <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Tiến hành lắp ráp Robot AI và các module điều khiển.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+          <div class="text-xs font-bold text-brand-600 dark:text-brand-400 font-mono">10/2026</div>
+          <div class="text-sm font-semibold text-slate-900 dark:text-white mt-1">Hoàn thiện mô hình</div>
+          <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Kết nối hoàn chỉnh phần cứng và mô hình phòng học.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+          <div class="text-xs font-bold text-brand-600 dark:text-brand-400 font-mono">11/2026</div>
+          <div class="text-sm font-semibold text-slate-900 dark:text-white mt-1">Chạy thử &amp; hiệu chỉnh</div>
+          <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Kiểm tra, sửa lỗi và tối ưu thiết kế thực tế.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: SƠ ĐỒ KHỐI -->
+  <section id="so-do" class="bg-white dark:bg-slate-900 border-y border-slate-200 dark:border-slate-800 py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="mb-6">
+        <div class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">02 • Kiến trúc hệ thống</div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">Sơ đồ khối &amp; Nguyên lý hoạt động</h2>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-4 sm:p-6 overflow-x-auto">
+        <svg viewBox="0 0 920 330" class="w-full min-w-[720px] h-auto">
+          <!-- Khối Robot AI -->
+          <rect x="16" y="16" width="520" height="298" rx="16" fill="none" stroke="#0d9488" stroke-width="2" stroke-dasharray="6 4" />
+          <text x="36" y="42" fill="#0d9488" font-size="13" font-weight="800">KHỐI ROBOT AI (TRUNG TÂM)</text>
+
+          <!-- User & Mic -->
+          <rect x="34" y="75" width="128" height="58" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5" />
+          <text x="98" y="100" text-anchor="middle" fill="#0c4a6e" font-size="12" font-weight="700">Giáo viên / Học sinh</text>
+          <text x="98" y="118" text-anchor="middle" fill="#0369a1" font-size="10">Giọng nói trực tiếp</text>
+
+          <rect x="34" y="168" width="128" height="58" rx="10" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5" />
+          <text x="98" y="193" text-anchor="middle" fill="#115e59" font-size="12" font-weight="700">Micro INMP441</text>
+          <text x="98" y="211" text-anchor="middle" fill="#4338ca" font-size="10">Thu âm số (I2S)</text>
+
+          <!-- AI Server -->
+          <rect x="200" y="64" width="144" height="56" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5" />
+          <text x="272" y="88" text-anchor="middle" fill="#4c1d95" font-size="12" font-weight="700">Máy chủ AI / Xiaozhi</text>
+          <text x="272" y="106" text-anchor="middle" fill="#6d28d9" font-size="10">Xử lý ngôn ngữ tự nhiên</text>
+
+          <!-- ESP32-S3 -->
+          <rect x="196" y="158" width="152" height="78" rx="12" fill="#0f172a" stroke="#6366f1" stroke-width="2" />
+          <text x="272" y="187" text-anchor="middle" fill="#818cf8" font-size="13" font-weight="800">ESP32-S3-DevKitC</text>
+          <text x="272" y="205" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600">N16R8</text>
+          <text x="272" y="222" text-anchor="middle" fill="#94a3b8" font-size="10">Xử lý trung tâm</text>
+
+          <!-- LM2596 -->
+          <rect x="200" y="256" width="144" height="44" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+          <text x="272" y="276" text-anchor="middle" fill="#92400e" font-size="11" font-weight="700">Nguồn LM2596 (5V)</text>
+          <text x="272" y="291" text-anchor="middle" fill="#b45309" font-size="9">Cấp nguồn DC ổn định</text>
+
+          <!-- Outputs -->
+          <rect x="382" y="82" width="136" height="52" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+          <text x="450" y="105" text-anchor="middle" fill="#14532d" font-size="11" font-weight="700">Màn hình TFT 240×240</text>
+          <text x="450" y="121" text-anchor="middle" fill="#15803d" font-size="10">Biểu cảm &amp; trạng thái</text>
+
+          <rect x="382" y="152" width="136" height="52" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+          <text x="450" y="175" text-anchor="middle" fill="#14532d" font-size="11" font-weight="700">MAX98357A + Loa</text>
+          <text x="450" y="191" text-anchor="middle" fill="#15803d" font-size="10">Phát giọng nói (3,2W)</text>
+
+          <rect x="382" y="222" width="136" height="52" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+          <text x="450" y="245" text-anchor="middle" fill="#14532d" font-size="11" font-weight="700">Động cơ Servo</text>
+          <text x="450" y="261" text-anchor="middle" fill="#15803d" font-size="10">Chuyển động ngang/dọc</text>
+
+          <!-- Arrows inside Robot -->
+          <path d="M98 133 L98 168" stroke="#0284c7" stroke-width="2" />
+          <path d="M162 197 L196 197" stroke="#0d9488" stroke-width="2" />
+          <path d="M272 120 L272 158" stroke="#7c3aed" stroke-width="2" stroke-dasharray="4 3" />
+          <path d="M272 256 L272 236" stroke="#d97706" stroke-width="2" />
+          <path d="M348 175 L382 108" stroke="#16a34a" stroke-width="1.8" />
+          <path d="M348 197 L382 178" stroke="#16a34a" stroke-width="1.8" />
+          <path d="M348 218 L382 248" stroke="#16a34a" stroke-width="1.8" />
+
+          <!-- Wi-Fi Link -->
+          <path d="M536 175 L596 175" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="6 4" />
+          <rect x="543" y="142" width="46" height="24" rx="6" fill="#0284c7" />
+          <text x="566" y="158" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">Wi-Fi</text>
+
+          <!-- Khối điều khiển thiết bị -->
+          <rect x="596" y="16" width="308" height="298" rx="16" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="6 4" />
+          <text x="616" y="42" fill="#0284c7" font-size="13" font-weight="800">KHỐI ĐIỀU KHIỂN THIẾT BỊ</text>
+
+          <!-- ESP32-C3 -->
+          <rect x="612" y="138" width="118" height="74" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="2" />
+          <text x="671" y="168" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="800">ESP32-C3</text>
+          <text x="671" y="185" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="600">Super Mini</text>
+          <text x="671" y="201" text-anchor="middle" fill="#94a3b8" font-size="9">Nhận lệnh Wi-Fi</text>
+
+          <!-- 4 Relays -->
+          <rect x="758" y="64" width="130" height="48" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5" />
+          <text x="823" y="85" text-anchor="middle" fill="#713f12" font-size="11" font-weight="700">Relay 1 → Đèn</text>
+          <text x="823" y="100" text-anchor="middle" fill="#a16207" font-size="9">Tải chiếu sáng</text>
+
+          <rect x="758" y="124" width="130" height="48" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5" />
+          <text x="823" y="145" text-anchor="middle" fill="#064e3b" font-size="11" font-weight="700">Relay 2 → Quạt</text>
+          <text x="823" y="160" text-anchor="middle" fill="#047857" font-size="9">Tải quạt điện</text>
+
+          <rect x="758" y="184" width="130" height="48" rx="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5" />
+          <text x="823" y="205" text-anchor="middle" fill="#312e81" font-size="11" font-weight="700">Relay 3 → Máy chiếu</text>
+          <text x="823" y="220" text-anchor="middle" fill="#4338ca" font-size="9">Tải máy chiếu</text>
+
+          <rect x="758" y="244" width="130" height="48" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5" />
+          <text x="823" y="265" text-anchor="middle" fill="#0c4a6e" font-size="11" font-weight="700">Relay 4 → Ti vi</text>
+          <text x="823" y="280" text-anchor="middle" fill="#0369a1" font-size="9">LCD I2C + Arduino Nano</text>
+
+          <!-- Relay Arrows -->
+          <path d="M730 165 L758 88" stroke="#ca8a04" stroke-width="1.8" />
+          <path d="M730 172 L758 148" stroke="#059669" stroke-width="1.8" />
+          <path d="M730 178 L758 208" stroke="#4f46e5" stroke-width="1.8" />
+          <path d="M730 185 L758 268" stroke="#0284c7" stroke-width="1.8" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: MÔ PHỎNG TƯƠNG TÁC -->
+  <section id="mo-phong" class="max-w-7xl mx-auto px-4 sm:px-6 py-14">
+    <div class="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <div class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">03 • Trải nghiệm trực tiếp</div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">Mô phỏng Robot AI &amp; 4 Relay phòng học</h2>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="sendQuickCommand('ask')" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100 transition">
+          Thử hỏi bài AI
+        </button>
+        <button onclick="setAllDevices(true)" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 transition">
+          Bật tất cả
+        </button>
+        <button onclick="setAllDevices(false)" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 transition">
+          Tắt tất cả
+        </button>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+      <!-- Left: Robot Unit -->
+      <div class="lg:col-span-5 p-6 rounded-2xl bg-slate-900 text-white border border-slate-700 shadow-lg flex flex-col justify-between">
+        <div class="flex items-center justify-between text-xs mb-4">
+          <span class="font-mono text-indigo-400 font-semibold flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-indigo-400 animate-ping"></span>
+            ESP32-S3 • ONLINE
+          </span>
+          <span id="sim-status" class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 font-medium text-[11px]">Trạng thái: Sẵn sàng</span>
+        </div>
+
+        <!-- Animated Robot Face -->
+        <div class="my-2 flex justify-center">
+          <div id="sim-robot-head" class="w-56 h-48 rounded-3xl bg-slate-950 border-2 border-indigo-400/70 shadow-[0_0_30px_-8px_rgba(99,102,241,0.5)] flex flex-col items-center justify-center relative p-4">
+            <div class="flex items-center gap-7 mb-4">
+              <div id="sim-eye-l" class="w-9 h-12 rounded-xl bg-indigo-400 transition-all duration-300 shadow-[0_0_14px_rgba(129,140,248,0.7)]"></div>
+              <div id="sim-eye-r" class="w-9 h-12 rounded-xl bg-indigo-400 transition-all duration-300 shadow-[0_0_14px_rgba(129,140,248,0.7)]"></div>
+            </div>
+            <div id="sim-eq" class="flex items-end gap-1.5 h-6">
+              <div class="eq-bar w-2 h-4 bg-indigo-300 rounded-full"></div>
+              <div class="eq-bar w-2 h-6 bg-indigo-400 rounded-full"></div>
+              <div class="eq-bar w-2 h-5 bg-violet-300 rounded-full"></div>
+              <div class="eq-bar w-2 h-6 bg-indigo-400 rounded-full"></div>
+              <div class="eq-bar w-2 h-3 bg-indigo-300 rounded-full"></div>
+            </div>
+            <span class="text-[10px] font-mono text-slate-500 absolute bottom-2.5">TFT 240×240 • XIAOZHI AI</span>
+          </div>
+        </div>
+
+        <!-- Wi-Fi Packet Bridge -->
+        <div class="my-4">
+          <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-1.5">
+            <span>ESP32-S3</span>
+            <span class="text-sky-400">Wi-Fi LAN</span>
+            <span>ESP32-C3</span>
+          </div>
+          <div class="relative h-2 bg-slate-800 rounded-full overflow-hidden">
+            <div id="wifi-packet" class="hidden absolute top-0 w-3 h-2 rounded-full bg-sky-400 shadow-[0_0_8px_#38bdf8]"></div>
+          </div>
+        </div>
+
+        <!-- Robot Response Text -->
+        <div id="sim-response" class="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700 text-sm text-slate-200 leading-relaxed min-h-[68px]">
+          "Xin chào! Hãy bấm vào một trong 4 công tắc bên cạnh để thử lệnh điều khiển thiết bị phòng học qua Wi-Fi."
+        </div>
+      </div>
+
+      <!-- Right: 4 Relay Controls -->
+      <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+        <!-- Light -->
+        <button id="card-light" onclick="toggleDevice('light')" class="text-left p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-amber-400 shadow-sm transition-all flex flex-col justify-between">
+          <div class="flex items-center justify-between w-full mb-4">
+            <span class="text-xs font-mono font-bold text-slate-400">RELAY 1</span>
+            <span id="badge-light" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500">ĐANG TẮT</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <div id="wrap-light" class="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center transition">
+              <svg id="svg-light" class="w-7 h-7 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M9 18h6m-5 4h4M12 2a7 7 0 00-4 12.74V17a1 1 0 001 1h6a1 1 0 001-1v-2.26A7 7 0 0012 2z"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="font-bold text-slate-900 dark:text-white text-base">Đèn chiếu sáng</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Lệnh: "Bật / Tắt đèn"</div>
+            </div>
+          </div>
+        </button>
+
+        <!-- Fan -->
+        <button id="card-fan" onclick="toggleDevice('fan')" class="text-left p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-400 shadow-sm transition-all flex flex-col justify-between">
+          <div class="flex items-center justify-between w-full mb-4">
+            <span class="text-xs font-mono font-bold text-slate-400">RELAY 2</span>
+            <span id="badge-fan" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500">ĐANG TẮT</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <div id="wrap-fan" class="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center transition">
+              <svg id="svg-fan" class="w-7 h-7 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="2.2"></circle>
+                <path d="M12 9.8C12 6.5 9.8 4 7.5 4c-1.8 0-2.5 1.7-1.2 3.2C7.4 8.5 9.5 9.5 10.6 10.6M14.2 12c3.3 0 5.8-2.2 5.8-4.5 0-1.8-1.7-2.5-3.2-1.2-1.3 1.1-2.3 3.2-3.4 4.3M12 14.2c0 3.3 2.2 5.8 4.5 5.8 1.8 0 2.5-1.7 1.2-3.2-1.1-1.3-3.2-2.3-4.3-3.4M9.8 12C6.5 12 4 14.2 4 16.5c0 1.8 1.7 2.5 3.2 1.2 1.3-1.1 2.3-3.2 3.4-4.3"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="font-bold text-slate-900 dark:text-white text-base">Quạt điện</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Lệnh: "Bật / Tắt quạt"</div>
+            </div>
+          </div>
+        </button>
+
+        <!-- Projector -->
+        <button id="card-proj" onclick="toggleDevice('proj')" class="text-left p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 shadow-sm transition-all flex flex-col justify-between">
+          <div class="flex items-center justify-between w-full mb-4">
+            <span class="text-xs font-mono font-bold text-slate-400">RELAY 3</span>
+            <span id="badge-proj" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500">ĐANG TẮT</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <div id="wrap-proj" class="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center transition">
+              <svg id="svg-proj" class="w-7 h-7 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="9" width="18" height="8" rx="2"></rect>
+                <circle cx="15" cy="13" r="2"></circle>
+                <path d="M7 13h2m-2 4v2m10-2v2"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="font-bold text-slate-900 dark:text-white text-base">Máy chiếu</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Lệnh: "Bật / Tắt máy chiếu"</div>
+            </div>
+          </div>
+        </button>
+
+        <!-- TV LCD -->
+        <button id="card-tv" onclick="toggleDevice('tv')" class="text-left p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-sky-400 shadow-sm transition-all flex flex-col justify-between">
+          <div class="flex items-center justify-between w-full mb-4">
+            <span class="text-xs font-mono font-bold text-slate-400">RELAY 4</span>
+            <span id="badge-tv" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500">ĐANG TẮT</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <div id="wrap-tv" class="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center transition">
+              <svg id="svg-tv" class="w-7 h-7 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="5" width="18" height="12" rx="2"></rect>
+                <path d="M8 21h8m-4-4v4"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="font-bold text-slate-900 dark:text-white text-base">Ti vi (LCD I2C)</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Lệnh: "Bật / Tắt ti vi"</div>
+            </div>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Interactive Circuit Schematic Simulator -->
+    <div class="mt-8 p-5 sm:p-6 rounded-2xl bg-slate-900 text-slate-100 border border-slate-700 shadow-lg">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-indigo-400 animate-pulse"></span>
+            Sơ đồ mạch điện mô phỏng tương tác (Bật/Tắt ảo)
+          </h3>
+          <p class="text-xs text-slate-400 mt-0.5">Nhấn vào các công tắc bên trên hoặc bấm trực tiếp vào từng Relay trên sơ đồ để xem dòng điện &amp; đường truyền tín hiệu Wi-Fi đổi màu theo thời gian thực.</p>
+        </div>
+        <div class="flex items-center gap-3 text-[11px] font-mono">
+          <span class="flex items-center gap-1.5"><span class="w-3 h-0.5 bg-amber-400 inline-block"></span>Nguồn 5V</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-0.5 bg-sky-400 inline-block"></span>Tín hiệu Wi-Fi / GPIO</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-0.5 bg-emerald-400 inline-block"></span>Mạch đóng (Đang bật)</span>
+        </div>
+      </div>
+
+      <div class="rounded-xl bg-slate-950 border border-slate-800 p-3 overflow-x-auto">
+        <svg viewBox="0 0 920 260" class="w-full min-w-[740px] h-auto select-none">
+          <!-- Power LM2596 -->
+          <rect x="20" y="95" width="125" height="72" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2" />
+          <text x="82.5" y="122" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="700">LM2596 (5V DC)</text>
+          <text x="82.5" y="140" text-anchor="middle" fill="#cbd5e1" font-size="10">Nguồn ổn áp</text>
+          <text x="82.5" y="155" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="monospace">IN → 5V OUT</text>
+
+          <!-- 5V bus lines -->
+          <path d="M145 118 L205 118" stroke="#f59e0b" stroke-width="2.5" />
+          <path d="M175 118 L175 210 L420 210 L420 175" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3" />
+
+          <!-- ESP32-S3 -->
+          <rect x="205" y="75" width="145" height="105" rx="12" fill="#0f172a" stroke="#6366f1" stroke-width="2.5" />
+          <text x="277.5" y="106" text-anchor="middle" fill="#818cf8" font-size="13" font-weight="800">ESP32-S3</text>
+          <text x="277.5" y="124" text-anchor="middle" fill="#e2e8f0" font-size="10">DevKitC N16R8</text>
+          <text x="277.5" y="142" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="monospace">TFT • MIC • AMP</text>
+          <text x="277.5" y="158" text-anchor="middle" fill="#a5b4fc" font-size="9" font-weight="700">Xử lý giọng nói AI</text>
+
+          <!-- Wi-Fi Link -->
+          <path id="wire-wifi" d="M350 128 L420 128" stroke="#38bdf8" stroke-width="3" stroke-dasharray="6 4" />
+          <text x="385" y="118" text-anchor="middle" fill="#38bdf8" font-size="10" font-weight="700">Wi-Fi</text>
+
+          <!-- ESP32-C3 -->
+          <rect x="420" y="85" width="125" height="90" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="2" />
+          <text x="482.5" y="116" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="800">ESP32-C3</text>
+          <text x="482.5" y="133" text-anchor="middle" fill="#e2e8f0" font-size="10">Super Mini</text>
+          <text x="482.5" y="151" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="monospace">4× GPIO OUT</text>
+
+          <!-- GPIO wires to 4 Relays -->
+          <path id="wire-light" d="M545 104 L625 46" stroke="#475569" stroke-width="2.5" />
+          <path id="wire-fan"   d="M545 120 L625 104" stroke="#475569" stroke-width="2.5" />
+          <path id="wire-proj"  d="M545 136 L625 162" stroke="#475569" stroke-width="2.5" />
+          <path id="wire-tv"    d="M545 152 L625 220" stroke="#475569" stroke-width="2.5" />
+
+          <!-- Clickable Relays & Loads -->
+          <g class="cursor-pointer" onclick="toggleDevice('light')">
+            <rect id="sch-rly-light" x="625" y="24" width="125" height="44" rx="8" fill="#1e293b" stroke="#475569" stroke-width="2" />
+            <text x="687.5" y="43" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">Relay 1 (Đèn)</text>
+            <text id="sch-st-light" x="687.5" y="59" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="monospace">OFF • OPEN</text>
+            <path id="load-wire-light" d="M750 46 L790 46" stroke="#475569" stroke-width="2.5" />
+            <rect id="sch-load-light" x="790" y="24" width="108" height="44" rx="8" fill="#0f172a" stroke="#475569" stroke-width="2" />
+            <text x="844" y="50" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600">Đèn LED</text>
+          </g>
+
+          <g class="cursor-pointer" onclick="toggleDevice('fan')">
+            <rect id="sch-rly-fan" x="625" y="82" width="125" height="44" rx="8" fill="#1e293b" stroke="#475569" stroke-width="2" />
+            <text x="687.5" y="101" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">Relay 2 (Quạt)</text>
+            <text id="sch-st-fan" x="687.5" y="117" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="monospace">OFF • OPEN</text>
+            <path id="load-wire-fan" d="M750 104 L790 104" stroke="#475569" stroke-width="2.5" />
+            <rect id="sch-load-fan" x="790" y="82" width="108" height="44" rx="8" fill="#0f172a" stroke="#475569" stroke-width="2" />
+            <text x="844" y="108" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600">Quạt điện</text>
+          </g>
+
+          <g class="cursor-pointer" onclick="toggleDevice('proj')">
+            <rect id="sch-rly-proj" x="625" y="140" width="125" height="44" rx="8" fill="#1e293b" stroke="#475569" stroke-width="2" />
+            <text x="687.5" y="159" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">Relay 3 (Chiếu)</text>
+            <text id="sch-st-proj" x="687.5" y="175" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="monospace">OFF • OPEN</text>
+            <path id="load-wire-proj" d="M750 162 L790 162" stroke="#475569" stroke-width="2.5" />
+            <rect id="sch-load-proj" x="790" y="140" width="108" height="44" rx="8" fill="#0f172a" stroke="#475569" stroke-width="2" />
+            <text x="844" y="166" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600">Máy chiếu</text>
+          </g>
+
+          <g class="cursor-pointer" onclick="toggleDevice('tv')">
+            <rect id="sch-rly-tv" x="625" y="198" width="125" height="44" rx="8" fill="#1e293b" stroke="#475569" stroke-width="2" />
+            <text x="687.5" y="217" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">Relay 4 (Ti vi)</text>
+            <text id="sch-st-tv" x="687.5" y="233" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="monospace">OFF • OPEN</text>
+            <path id="load-wire-tv" d="M750 220 L790 220" stroke="#475569" stroke-width="2.5" />
+            <rect id="sch-load-tv" x="790" y="198" width="108" height="44" rx="8" fill="#0f172a" stroke="#475569" stroke-width="2" />
+            <text x="844" y="224" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600">LCD + Nano</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: LINH KIỆN & CHI PHÍ -->
+  <section id="linh-kien" class="bg-white dark:bg-slate-900 border-y border-slate-200 dark:border-slate-800 py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">04 • Danh mục phần cứng</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">10 Linh kiện &amp; Chi phí chế tạo</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Mỗi dòng đều có hình minh họa kỹ thuật sẵn và nút <strong>Tải ảnh</strong> để bạn chèn ảnh thật từ báo cáo vào xem ngay.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="bom-search" type="text" oninput="filterBOM()" placeholder="Tìm tên linh kiện..." class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          <select id="bom-filter" onchange="filterBOM()" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
+            <option value="all">Tất cả khối</option>
+            <option value="robot">Khối Robot AI</option>
+            <option value="ctrl">Khối điều khiển lớp học</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-700 overflow-x-auto bg-white dark:bg-slate-900 shadow-sm">
+        <table class="w-full text-left border-collapse min-w-[760px]">
+          <thead class="bg-slate-100 dark:bg-slate-800 text-[11px] uppercase font-bold text-slate-600 dark:text-slate-300">
+            <tr>
+              <th class="px-4 py-3 text-center w-12">STT</th>
+              <th class="px-4 py-3 w-36">Hình ảnh</th>
+              <th class="px-4 py-3">Tên linh kiện</th>
+              <th class="px-4 py-3">Nhiệm vụ chính</th>
+              <th class="px-4 py-3 text-center">SL</th>
+              <th class="px-4 py-3 text-right">Đơn giá</th>
+              <th class="px-4 py-3 text-right">Thành tiền</th>
+            </tr>
+          </thead>
+          <tbody id="bom-tbody" class="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+            <!-- Populated by JS -->
+          </tbody>
+          <tfoot class="bg-brand-50/70 dark:bg-slate-800/80 font-bold text-slate-900 dark:text-white border-t border-slate-200 dark:border-slate-700">
+            <tr>
+              <td colspan="6" class="px-4 py-3.5 text-right uppercase text-xs tracking-wider text-slate-600 dark:text-slate-300">Tổng chi phí (theo bảng báo cáo):</td>
+              <td class="px-4 py-3.5 text-right text-base font-extrabold text-brand-700 dark:text-brand-300 font-mono">806.000đ</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="mt-3 text-xs text-slate-600 dark:text-slate-300">Lưu ý: Tổng 806.000đ giữ nguyên theo báo cáo. Dòng TFT và LCD có thành tiền chưa khớp với số lượng × đơn giá; nếu tính theo các số lượng và đơn giá hiện tại, tổng là 676.000đ. Cần đối chiếu chứng từ trước khi sửa số liệu.</p>
+    </div>
+  </section>
+
+  <!-- SECTION 5: HƯỚNG DẪN SỬ DỤNG ROBOT -->
+  <section id="huong-dan" class="max-w-7xl mx-auto px-4 sm:px-6 py-14">
+    <div class="mb-8">
+      <div class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">05 • Vận hành thực tế</div>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">Hướng dẫn sử dụng Robot AI</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+      <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="w-8 h-8 rounded-lg bg-brand-600 text-white font-bold text-sm flex items-center justify-center mb-3">1</div>
+        <h3 class="font-bold text-slate-900 dark:text-white text-sm mb-1.5">Cấp nguồn &amp; Kết nối</h3>
+        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Cấp nguồn ổn định 5V qua mạch hạ áp LM2596 cho cả Robot AI (ESP32-S3) và mạch ESP32-C3. Chờ màn hình TFT báo đã kết nối Wi-Fi và máy chủ Xiaozhi.</p>
+      </div>
+      <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="w-8 h-8 rounded-lg bg-brand-600 text-white font-bold text-sm flex items-center justify-center mb-3">2</div>
+        <h3 class="font-bold text-slate-900 dark:text-white text-sm mb-1.5">Đặt câu hỏi học tập</h3>
+        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Nói rõ ràng về phía micro INMP441. Robot gửi dữ liệu lên máy chủ AI, phát câu trả lời qua loa MAX98357A kèm biểu cảm và chuyển động Servo.</p>
+      </div>
+      <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="w-8 h-8 rounded-lg bg-brand-600 text-white font-bold text-sm flex items-center justify-center mb-3">3</div>
+        <h3 class="font-bold text-slate-900 dark:text-white text-sm mb-1.5">Điều khiển thiết bị lớp</h3>
+        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Đọc khẩu lệnh chuẩn như: <em>"Bật đèn"</em>, <em>"Tắt quạt"</em>, <em>"Bật máy chiếu"</em>, <em>"Tắt ti vi"</em>. Lệnh đi qua Wi-Fi tới ESP32-C3 để đóng/ngắt Relay.</p>
+      </div>
+      <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="w-8 h-8 rounded-lg bg-brand-600 text-white font-bold text-sm flex items-center justify-center mb-3">4</div>
+        <h3 class="font-bold text-slate-900 dark:text-white text-sm mb-1.5">Lưu ý an toàn</h3>
+        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Hạn chế tiếng ồn xung quanh khi ra lệnh. Trên mô hình hiện sử dụng tải mô phỏng an toàn; việc điều khiển thiết bị thực cần sự quản lý của giáo viên.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: QUY TRÌNH LẮP ĐẶT & HÌNH ẢNH THỰC TẾ -->
+  <section id="lap-dat" class="bg-white dark:bg-slate-900 border-y border-slate-200 dark:border-slate-800 py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="mb-8">
+        <div class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">06 • Hình ảnh thực hiện</div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">Các bước lắp đặt &amp; lập trình</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950">
+          <div class="px-4 py-2 bg-slate-100 dark:bg-slate-800 flex items-center justify-between border-b border-slate-200 dark:border-slate-700">
+            <span class="text-xs font-bold text-slate-700 dark:text-slate-200">Bước 1: Lắp đặt Robot AI</span>
+            <label class="cursor-pointer text-[11px] font-semibold text-brand-700 dark:text-brand-300 hover:underline">
+              Tải ảnh
+              <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'step1-img', 'step1-ph', 'khtk_step1')" />
+            </label>
+          </div>
+          <div class="aspect-video flex items-center justify-center p-4 bg-slate-200/50 dark:bg-slate-900">
+            <img id="step1-img" src="step1-img.jpg" alt="Bước 1: Lê Ngọc Phúc và Trần Nguyễn Minh Anh lắp đặt Robot AI" class="w-full h-full object-cover rounded-lg" />
+            <div id="step1-ph" class="hidden text-center text-xs text-slate-500 dark:text-slate-400">
+              <div class="font-semibold mb-1">Chưa chọn ảnh Bước 1</div>
+              <div>Bấm "Tải ảnh" để chèn ảnh thực tế lắp khung Robot</div>
+            </div>
+          </div>
+          <div class="p-3.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-200 dark:border-slate-800">
+            <strong>Lê Ngọc Phúc &amp; Trần Nguyễn Minh Anh</strong> cùng lắp khung nhôm, bắt vít cố định màn hình TFT 240×240, 2 động cơ Servo MG90S và mạch điều khiển lên đế mica trong suốt.
+          </div>
+        </div>
+
+        <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950">
+          <div class="px-4 py-2 bg-slate-100 dark:bg-slate-800 flex items-center justify-between border-b border-slate-200 dark:border-slate-700">
+            <span class="text-xs font-bold text-slate-700 dark:text-slate-200">Bước 2: Gắn thiết bị lên mô hình</span>
+            <label class="cursor-pointer text-[11px] font-semibold text-brand-700 dark:text-brand-300 hover:underline">
+              Tải ảnh
+              <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'step2-img', 'step2-ph', 'khtk_step2')" />
+            </label>
+          </div>
+          <div class="aspect-video flex items-center justify-center p-4 bg-slate-200/50 dark:bg-slate-900">
+            <img id="step2-img" src="step2-img.jpg" alt="Bước 2: Gắn các thiết bị lên mô hình phòng học" class="w-full h-full object-cover rounded-lg" />
+            <div id="step2-ph" class="hidden text-center text-xs text-slate-500 dark:text-slate-400">
+              <div class="font-semibold mb-1">Chưa chọn ảnh Bước 2</div>
+              <div>Bấm "Tải ảnh" để chèn ảnh gắn Relay &amp; mô hình lớp</div>
+            </div>
+          </div>
+          <div class="p-3.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-200 dark:border-slate-800">
+            Cố định module Relay 5V và các linh kiện phụ trợ lên mô hình phòng học bằng súng bắn keo nến, đảm bảo gọn gàng, chắc chắn khi đi dây tín hiệu.
+          </div>
+        </div>
+
+        <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950">
+          <div class="px-4 py-2 bg-slate-100 dark:bg-slate-800 flex items-center justify-between border-b border-slate-200 dark:border-slate-700">
+            <span class="text-xs font-bold text-slate-700 dark:text-slate-200">Bước 3: Lập trình Arduino IDE</span>
+            <label class="cursor-pointer text-[11px] font-semibold text-brand-700 dark:text-brand-300 hover:underline">
+              Tải ảnh
+              <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'step3-img', 'step3-ph', 'khtk_step3')" />
+            </label>
+          </div>
+          <div class="aspect-video flex items-center justify-center bg-[#1e1e1e] overflow-hidden">
+            <img id="step3-img" src="step3-img.png" alt="Bước 3 lập trình" class="w-full h-full object-contain" />
+            <div id="step3-ph" class="hidden text-center text-xs text-slate-500 dark:text-slate-400">
+              <div class="font-semibold mb-1">Chưa chọn ảnh Bước 3</div>
+              <div>Bấm "Tải ảnh" để chèn ảnh chụp màn hình code</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-4">Sau đó tiến hành <strong>Bước 4:</strong> Nạp chương trình và chạy thử mô hình; <strong>Bước 5:</strong> Hiệu chỉnh và hoàn thiện sản phẩm.</p>
+    </div>
+  </section>
+
+  <!-- SECTION 7: 8 LỖI THƯỜNG GẶP & KHẮC PHỤC -->
+  <section id="loi" class="max-w-7xl mx-auto px-4 sm:px-6 py-14">
+    <div class="mb-8">
+      <div class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">07 • Kiểm thử thực nghiệm</div>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">8 lỗi gặp phải &amp; cách khắc phục</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-4" id="trouble-list">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+      <div>
+        <div class="font-bold text-white text-sm">Dự án KHKT: Robot AI hỗ trợ quản lý phòng học</div>
+        <div class="text-slate-400 mt-0.5">Sản phẩm được thực hiện bởi Lê Ngọc Phúc &amp; Trần Nguyễn Minh Anh • Lớp 10A3 • TH - THCS - THPT Văn Lang</div>
+      </div>
+      <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold transition">
+        ↑ Lên đầu trang
+      </button>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
