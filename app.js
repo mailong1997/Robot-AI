@@ -29,7 +29,7 @@
 
     function restoreSavedImages() {
       const pairs = [
-        ['step1-img', 'step1-ph', 'khtk_step1'],
+        ['step1-img', 'step1-ph', 'khtk_step1_v2'],
         ['step2-img', 'step2-ph', 'khtk_step2'],
         ['step3-img', 'step3-ph', 'khtk_step3']
       ];
