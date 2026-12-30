@@ -47,14 +47,16 @@
     // BOM Data (10 components, exact total 806.000đ)
 
     const bomEmbeddedImgs = {
-      3: "linh-kien-3.jpg",
-      4: "linh-kien-4.jpg",
-      5: "linh-kien-5.jpg",
-      6: "linh-kien-6.jpg",
-      7: "linh-kien-7.jpg",
-      8: "linh-kien-8.jpg",
-      9: "linh-kien-9.jpg",
-      10: "linh-kien-10.jpg"
+      1: "module-01.jpg",
+      2: "module-02.jpg",
+      3: "module-03.jpg",
+      4: "module-04.jpg",
+      5: "module-05.jpg",
+      6: "module-06.jpg",
+      7: "module-07.png",
+      8: "module-08.jpg",
+      9: "module-09.jpg",
+      10: "module-10.jpg"
     };
 
     const bomData = [
@@ -73,20 +75,20 @@
     function renderBOM(list) {
       const tbody = document.getElementById('bom-tbody');
       tbody.innerHTML = list.map(item => {
-        const key = 'khtk_bom_' + item.id;
+        const key = 'khtk_bom_word_' + item.id;
         const saved = localStorage.getItem(key) || bomEmbeddedImgs[item.id] || '';
         const bgColor = item.group === 'robot' ? 'bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 border-teal-200 dark:border-teal-800' : 'bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border-sky-200 dark:border-sky-800';
         return `
           <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
             <td class="px-4 py-3 text-center font-mono text-xs text-slate-500">${item.id}</td>
             <td class="px-4 py-2.5">
-              <div class="flex items-center gap-2">
-                <div class="w-12 h-12 rounded-xl border ${bgColor} overflow-hidden flex items-center justify-center shrink-0">
-                  <img id="bom-img-${item.id}" src="${saved || ''}" class="${saved ? '' : 'hidden'} w-full h-full object-cover" alt="${item.name}" />
+              <div class="flex flex-col items-center justify-center gap-1.5 text-center">
+                <div class="w-24 h-20 sm:w-28 sm:h-24 rounded-xl border border-slate-200 bg-white p-1 overflow-hidden flex items-center justify-center shrink-0">
+                  <img id="bom-img-${item.id}" src="${saved || ''}" class="${saved ? '' : 'hidden'} w-full h-full object-contain object-center" alt="${item.name}" />
                   <span id="bom-ph-${item.id}" class="${saved ? 'hidden' : ''} font-mono font-extrabold text-[11px]">${item.badge}</span>
                 </div>
                 <label class="cursor-pointer text-[10px] font-semibold text-brand-700 dark:text-brand-300 hover:underline leading-tight">
-                  Tải ảnh
+                  Đổi ảnh
                   <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'bom-img-${item.id}', 'bom-ph-${item.id}', '${key}')" />
                 </label>
               </div>
